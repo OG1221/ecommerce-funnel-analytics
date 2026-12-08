@@ -9,9 +9,10 @@ if (!input || process.argv.length !== 3) {
 }
 
 try {
-  const rows = parse(fs.readFileSync(input, 'utf8'));
+  const csv = fs.readFileSync(input, 'utf8');
+  const rows = parse(csv);
   const output = path.join(__dirname, '../docs/snapshot.js');
-  fs.writeFileSync(output, `window.FUNNEL_SNAPSHOT = ${JSON.stringify(rows)};\n`);
+  fs.writeFileSync(output, `window.FUNNEL_SNAPSHOT = ${JSON.stringify(csv)};\n`);
   console.log(`Saved ${rows.length} aggregate rows to ${output}`);
 } catch (error) {
   console.error(error.message);

@@ -109,7 +109,7 @@ byId('csv').addEventListener('change', async event => {
 });
 
 if (window.FUNNEL_SNAPSHOT) {
-  load(window.FUNNEL_SNAPSHOT, 'Данные публичной выборки GA4 из BigQuery.');
+  load(FunnelData.parse(window.FUNNEL_SNAPSHOT), 'Данные публичной выборки GA4 из BigQuery.');
 } else {
   byId('status').textContent = 'Для просмотра результатов открой CSV, полученный запросом funnel.sql.';
 }
