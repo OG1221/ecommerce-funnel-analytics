@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Воронка покупок Google Merchandise Store по событиям GA4">
+  <title>Воронка покупок · Google Merchandise Store</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="snapshot.js"></script>
+  <script defer src="dashboard.js"></script>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <p class="store">Google Merchandise Store</p>
+      <h1>Воронка покупок</h1>
+      <p class="description">Где посетители прерывают путь от просмотра товара до покупки?</p>
+      <div class="import">
+        <label for="csv">Открыть выгрузку BigQuery</label>
+        <input id="csv" type="file" accept=".csv,text/csv">
+        <p id="status" role="status" aria-live="polite"></p>
+      </div>
+    </header>
+    <div id="dashboard" hidden>
+      <section class="filters" aria-label="Фильтры">
+        <label>Начало периода <input type="date" id="from"></label>
+        <label>Конец периода <input type="date" id="to"></label>
+        <label>Устройство <select id="device"></select></label>
+        <label>Первый источник <select id="source"></select></label>
+        <button id="reset" type="button">Сбросить</button>
+      </section>
+      <p id="empty" role="status" hidden>За выбранный период и сегмент сессий нет.</p>
+      <div id="results" hidden>
+        <section class="metrics" aria-label="Основные метрики">
+          <div class="metric"><span>Сессии</span><strong id="sessions"></strong></div>
+          <div class="metric"><span>Сессии с покупкой</span><strong id="purchase-rate"></strong><small id="purchase-count"></small></div>
+          <div class="metric"><span>Прошли все шаги</span><strong id="funnel-rate"></strong><small id="funnel-count"></small></div>
+        </section>
+        <section class="panel" aria-labelledby="funnel-title">
+          <h2 id="funnel-title">Шаги воронки</h2>
+          <p>Длина полосы показывает долю от всех сессий. Переход считается от предыдущего шага.</p>
+          <ol id="funnel" class="funnel"></ol>
+        </section>
+        <section class="panel" aria-labelledby="segment-title">
+          <div class="panel-header">
+            <h2 id="segment-title">Сравнение сегментов</h2>
+            <label>Группировка <select id="dimension"><option value="device">Устройство</option><option value="first_touch_source">Первый источник</option></select></label>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Сегмент</th><th scope="col">Сессии</th><th scope="col">Покупка в сессии</th><th scope="col">Прошли все шаги</th></tr></thead>
+              <tbody id="segments"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+    <footer>
+      <a href="https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset">Источник данных Google GA4</a>
+      <a href="https://github.com/OG1221/ecommerce-funnel-analytics">Код и методика на GitHub</a>
+    </footer>
+  </main>
+</body>
+</html>
